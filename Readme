@@ -1,0 +1,137 @@
+# 🚚 SkyTrack Delivery Management System
+
+A Java-based logistics application designed to manage parcel flow inside a delivery station — from receiving parcels to stowing, assigning delivery agents, and dispatching.  
+Built using **Core Java, JDBC, and MySQL**, following a layered architecture (Entity → Repository → Service → Controller/UI).
+
+---
+
+## ⚙️ Features
+- 📥 Receive parcel from warehouse to buffer
+- 📤 Transfer parcel to Received, Rejected, or Stowed list
+- 👜 Create and manage stow bags based on destination
+- 👨‍🏫 Assign stow bags to delivery agents
+- 📦 View, download, and update buffer list
+- 🚫 Prevent duplicate assignment and status conflicts
+- 🔁 Ensures complete tracking of parcel status
+
+---
+
+## 🧱 Project Architecture
+
+src/
+├── Demo.java // User interaction / menu
+├── entity/ // Parcel models (POJO classes)
+├── enums/ // ParcelStatus, ReceivedParcels, RejectedParcels
+├── utilities/ // DB connectivity utilities
+├── buffersource/ // Temporary buffer storage
+├── services/ // Business logic interfaces
+├── serviceImplementation/ // Implementations of business logic
+├── repo/ // JDBC repository interfaces
+├── repoImplementation/ // JDBC repository implementation classes
+├── myexceptions/ // Custom exception definitions
+
+
+---
+
+## 🗄 Database Schema (MySQL)
+
+### 📍 `parcel`
+| Column | Type | Notes |
+|--------|------|-------|
+| parcelName | VARCHAR(255) | Parcel name |
+| trackingId | INT (PK) | Unique tracking ID |
+| location | VARCHAR(255) | Delivery location |
+| bookingDate | DATE | Booking date |
+| quantity | INT | Number of items |
+| parcelStatus | VARCHAR(255) Default `AT_DELIVERY_STATION` | Status |
+| contact | VARCHAR(255) | Customer contact |
+
+---
+
+### 📍 `deliveryagents`
+| Column | Type | Notes |
+|--------|------|-------|
+| workingId | INT (PK, AUTO_INCREMENT) | Agent ID |
+| daName | VARCHAR(255) | Name |
+| parcelCount | INT | Parcels assigned |
+| assignedStowBagId | INT (FK) | References `stowbags.stowBagId` |
+
+---
+
+### 📍 `receivedparcel`
+| Column | Type | Notes |
+|--------|------|-------|
+| parcelName | VARCHAR(255) | Name |
+| trackingId | INT (PK) | ID |
+| location | VARCHAR(255) | Location |
+| bookingDate | DATE | Date |
+| quantity | INT | Quantity |
+| parcelStatus | VARCHAR(255) | Status |
+| contact | VARCHAR(255) | Phone |
+| stowBagId | INT (FK) | References `stowbags.stowBagId` |
+
+---
+
+### 📍 `rejectedparcel`
+| Column | Type | Notes |
+|--------|------|-------|
+| parcelName | VARCHAR(255) | Name |
+| trackingId | INT (PK) | ID |
+| location | VARCHAR(255) | Location |
+| bookingDate | DATE | Date |
+| quantity | INT | Qty |
+| parcelStatus | VARCHAR(255) Default `AT_DELIVERY_STATION` | Status |
+| contact | VARCHAR(255) | Phone |
+
+---
+
+### 📍 `stowbags`
+| Column | Type | Notes |
+|--------|------|-------|
+| stowBagId | INT (PK) | Storage bag ID |
+| destination | VARCHAR(255) | City / Area |
+| destinationId | INT | Destination code |
+| pincode | INT | Pincode |
+
+---
+
+## 🔌 JDBC Modules Used
+| File | Responsibility |
+|------|----------------|
+| DB_Connectivity.java | Establish DB connection (JDBC) |
+| repo/* | SQL method structure |
+| repoImplementation/* | PreparedStatement SQL execution |
+| entity/* | Maps DB table columns to Java objects |
+| services/* | Business logic layer |
+| buffersource/* | Temporary data storage for buffer |
+
+🔹 JDBC Driver  
+
+---
+
+## 🚀 How to Run the Project
+1. Import project into **Eclipse / IntelliJ / NetBeans**
+2. Add **MySQL Connector JAR** to classpath
+3. Update DB credentials in:
+4. Run `Demo.java`
+5. Select menu operations to interact with the system
+
+---
+
+## 🔮 Future Enhancements
+| Option | Status |
+|--------|--------|
+| Web / Spring Boot version | Planned |
+| Real-time notifications | Planned |
+| Authentication + Admin login | Planned |
+| Audit/Logs for operations | Planned |
+| Parcel delivery tracking map | Future scope |
+
+---
+
+## 👤 Author
+**Mitti Bharath**  
+BCA | Java Developer
+
+---
+
